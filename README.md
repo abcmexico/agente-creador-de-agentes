@@ -38,7 +38,7 @@ python src/creador_agentes.py --demo --aprobar
 
 ## Instalador
 
-Para instalar el creador, consulta [`INSTALACION.md`](INSTALACION.md). En Windows puedes pegar el bloque de instalación completa para que PowerShell cree la carpeta, descargue y descomprima el ZIP, o usar `instalador\instalar.bat` después de descargarlo. El instalador busca la carpeta `ChatGPT` y crea dentro `Creador de Agentes`. En macOS/Linux usa `instalador/instalar.sh`.
+Para instalar el creador, consulta [`INSTALACION.md`](INSTALACION.md). En Windows, el método recomendado funciona desde cualquier PowerShell: descarga el bootstrap, crea la carpeta `ChatGPT`, descarga y descomprime el ZIP, y ejecuta la instalación. En macOS/Linux usa `instalador/instalar.sh`.
 
 ## Uso como instrucciones de IA
 
