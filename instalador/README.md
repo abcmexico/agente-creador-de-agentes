@@ -42,11 +42,7 @@ $repo = Join-Path $trabajo 'agente-creador-de-agentes-main'
 Remove-Item -LiteralPath $trabajo -Recurse -Force
 ```
 
-Si tu carpeta `ChatGPT` no está en OneDrive, cambia únicamente la primera línea por la ruta correcta. También puedes usar el script equivalente del repositorio:
-
-```powershell
-.\instalador\instalar-desde-github.ps1 -EjecutarPruebas
-```
+Si tu carpeta `ChatGPT` no está en OneDrive, cambia únicamente la primera línea por la ruta correcta. No ejecutes `.\instalador\instalar-desde-github.ps1` desde `C:\Users\HP SPECTRE`: ese comando solo sirve después de descargar el repositorio y abrir PowerShell dentro de su carpeta raíz. Desde cualquier ubicación utiliza el bloque corto anterior.
 
 ### Opción sencilla: sin escribir comandos
 
@@ -124,6 +120,8 @@ Para crear un entorno virtual aislado y ejecutar las pruebas:
 ```powershell
 .\instalador\instalar.ps1 -CrearEntornoVirtual -EjecutarPruebas
 ```
+
+Este comando solo se puede ejecutar cuando PowerShell está situado en la carpeta raíz descargada, donde existen `AGENTS.md` e `instalador`.
 
 Después ejecuta:
 
