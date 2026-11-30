@@ -38,7 +38,22 @@ python src/creador_agentes.py --demo --aprobar
 
 ## Instalador
 
-Para instalar el creador, consulta [`INSTALACION.md`](INSTALACION.md). En Windows basta pegar una línea en PowerShell: descarga el bootstrap, crea la carpeta `ChatGPT`, descarga y descomprime el ZIP, verifica Python 3.10+ e instala las dependencias declaradas. En macOS/Linux usa `instalador/instalar.sh`.
+### Windows: empieza aquí
+
+Si PowerShell muestra `PS C:\Users\<tu usuario>>`, pega esta línea completa. No ejecutes `cd`, `chmod` ni `./agente-creador`:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass; $script=Join-Path $env:TEMP 'instalar-agente-creador.ps1'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/abcmexico/agente-creador-de-agentes/main/instalador/instalar-desde-github.ps1' -OutFile $script; & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -EjecutarPruebas
+```
+
+Cuando termine con `Instalación desde GitHub completada`, inicia el creador con:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+& "$env:USERPROFILE\OneDrive\Documentos\ChatGPT\Creador de Agentes\agente-creador.ps1"
+```
+
+La guía completa está en [`INSTALACION.md`](INSTALACION.md). Para macOS/Linux usa únicamente la sección específica de ese sistema en [`instalador/README.md`](instalador/README.md).
 
 ## Cómo empezar en Codex, Claude y Gemini
 
