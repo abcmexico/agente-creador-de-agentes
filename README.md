@@ -38,7 +38,15 @@ python src/creador_agentes.py --demo --aprobar
 
 ## Instalador
 
-Para instalar el creador, consulta [`INSTALACION.md`](INSTALACION.md). En Windows basta pegar una línea en PowerShell: descarga el bootstrap, crea la carpeta `ChatGPT`, descarga y descomprime el ZIP, y ejecuta la instalación. En macOS/Linux usa `instalador/instalar.sh`.
+Para instalar el creador, consulta [`INSTALACION.md`](INSTALACION.md). En Windows basta pegar una línea en PowerShell: descarga el bootstrap, crea la carpeta `ChatGPT`, descarga y descomprime el ZIP, verifica Python 3.10+ e instala las dependencias declaradas. En macOS/Linux usa `instalador/instalar.sh`.
+
+## Cómo empezar en Codex, Claude y Gemini
+
+Después de instalar, consulta [`docs/inicio-en-plataformas.md`](docs/inicio-en-plataformas.md). En cualquier IA, abre o conecta la carpeta `agente-creador`, pide que lea `AGENTS.md` y escribe:
+
+> Lee y sigue `agente-creador/AGENTS.md`. Inicia la entrevista adaptativa para crear un agente y espera mi aprobación antes de generar archivos.
+
+La CLI local también puede iniciarse con `python src/creador_agentes.py`.
 
 ## Uso como instrucciones de IA
 
