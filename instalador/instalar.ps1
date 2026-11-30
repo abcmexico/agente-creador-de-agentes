@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$Destino = (Join-Path $HOME 'AgenteCreadorDeAgentes'),
+    [string]$Destino,
     [switch]$CrearEntornoVirtual,
     [switch]$EjecutarPruebas
 )
@@ -10,6 +10,32 @@ $Repositorio = Split-Path -Parent $PSScriptRoot
 
 function Escribir-Estado([string]$Mensaje) {
     Write-Host "[Agente creador] $Mensaje" -ForegroundColor Cyan
+}
+
+function Encontrar-CarpetaChatGPT {
+    $Candidatos = @(
+        (Join-Path $HOME 'OneDrive\Documentos\ChatGPT'),
+        (Join-Path $HOME 'Documentos\ChatGPT'),
+        (Join-Path $HOME 'OneDrive\Documents\ChatGPT'),
+        (Join-Path $HOME 'Documents\ChatGPT')
+    )
+
+    foreach ($Candidato in $Candidatos) {
+        if (Test-Path -LiteralPath $Candidato -PathType Container) {
+            return (Resolve-Path -LiteralPath $Candidato).Path
+        }
+    }
+
+    return $null
+}
+
+if ([string]::IsNullOrWhiteSpace($Destino)) {
+    $CarpetaChatGPT = Encontrar-CarpetaChatGPT
+    if ([string]::IsNullOrWhiteSpace($CarpetaChatGPT)) {
+        throw "No encontré la carpeta 'ChatGPT'. Créala dentro de Documentos o indica el destino manualmente con -Destino."
+    }
+    $Destino = Join-Path $CarpetaChatGPT 'Creador de Agentes'
+    Escribir-Estado "Carpeta ChatGPT encontrada: $CarpetaChatGPT"
 }
 
 Escribir-Estado "Verificando el repositorio..."
