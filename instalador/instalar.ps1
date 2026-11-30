@@ -6,7 +6,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Repositorio = Split-Path -Parent $PSScriptRoot
+$Repositorio = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot)).TrimEnd('\')
 
 function Escribir-Estado([string]$Mensaje) {
     Write-Host "[Agente creador] $Mensaje" -ForegroundColor Cyan
@@ -37,6 +37,7 @@ if ([string]::IsNullOrWhiteSpace($Destino)) {
     $Destino = Join-Path $CarpetaChatGPT 'Creador de Agentes'
     Escribir-Estado "Carpeta ChatGPT encontrada: $CarpetaChatGPT"
 }
+$Destino = [IO.Path]::GetFullPath($Destino).TrimEnd('\')
 
 Escribir-Estado "Verificando el repositorio..."
 $ArchivosBase = @('AGENTS.md', 'README.md', 'agente-creador', 'docs', 'plantillas', 'src', 'tests')
@@ -53,16 +54,20 @@ if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
 Escribir-Estado "Creando la carpeta de destino: $Destino"
 New-Item -ItemType Directory -Force -Path $Destino | Out-Null
 
-foreach ($Elemento in $ArchivosBase) {
-    $Origen = Join-Path $Repositorio $Elemento
-    Escribir-Estado "Copiando $Elemento"
-    Copy-Item -LiteralPath $Origen -Destination $Destino -Recurse -Force
-}
-
-foreach ($ArchivoOpcional in @('.gitignore', '.github')) {
-    $Origen = Join-Path $Repositorio $ArchivoOpcional
-    if (Test-Path -LiteralPath $Origen) {
+if ($Repositorio -eq $Destino) {
+    Escribir-Estado 'El repositorio ya está dentro de la carpeta de destino; no se copiarán archivos sobre sí mismos.'
+} else {
+    foreach ($Elemento in $ArchivosBase) {
+        $Origen = Join-Path $Repositorio $Elemento
+        Escribir-Estado "Copiando $Elemento"
         Copy-Item -LiteralPath $Origen -Destination $Destino -Recurse -Force
+    }
+
+    foreach ($ArchivoOpcional in @('.gitignore', '.github')) {
+        $Origen = Join-Path $Repositorio $ArchivoOpcional
+        if (Test-Path -LiteralPath $Origen) {
+            Copy-Item -LiteralPath $Origen -Destination $Destino -Recurse -Force
+        }
     }
 }
 
