@@ -21,6 +21,33 @@ cd agente-creador-de-agentes
 
 Esta opción no requiere escribir la ruta del instalador en PowerShell.
 
+### Instalación completa desde PowerShell, sin descargar manualmente
+
+Si quieres que PowerShell cree la carpeta, descargue el ZIP y lo descomprima, abre PowerShell con `Win + R`, escribe `powershell` y pega este bloque completo:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$carpetaChatGPT = Join-Path $env:USERPROFILE 'OneDrive\Documentos\ChatGPT'
+New-Item -ItemType Directory -Force -Path $carpetaChatGPT | Out-Null
+$destino = Join-Path $carpetaChatGPT 'Creador de Agentes'
+$trabajo = Join-Path $env:TEMP ('agente-creador-' + [guid]::NewGuid().ToString('N'))
+$zip = Join-Path $trabajo 'agente-creador-de-agentes-main.zip'
+New-Item -ItemType Directory -Force -Path $trabajo | Out-Null
+Invoke-WebRequest -Uri 'https://github.com/abcmexico/agente-creador-de-agentes/archive/refs/heads/main.zip' -OutFile $zip
+Expand-Archive -LiteralPath $zip -DestinationPath $trabajo -Force
+$repo = Join-Path $trabajo 'agente-creador-de-agentes-main'
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo 'instalador\instalar.ps1') -Destino $destino -CrearEntornoVirtual -EjecutarPruebas
+Remove-Item -LiteralPath $trabajo -Recurse -Force
+```
+
+Este bloque instala en:
+
+```text
+%USERPROFILE%\OneDrive\Documentos\ChatGPT\Creador de Agentes
+```
+
+Si la carpeta `ChatGPT` está en otra ubicación, modifica `$carpetaChatGPT` antes de ejecutarlo.
+
 Antes de ejecutar el instalador, PowerShell debe estar en la raíz del repositorio. Si descargaste el ZIP y lo descomprimiste en Descargas, usa:
 
 ```powershell
