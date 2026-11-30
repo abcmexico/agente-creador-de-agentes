@@ -11,6 +11,25 @@ git clone https://github.com/abcmexico/agente-creador-de-agentes.git
 cd agente-creador-de-agentes
 ```
 
+### Recorrido recomendado para una persona que empieza
+
+1. En GitHub selecciona **Code → Download ZIP**.
+2. Presiona `Win + E` para abrir el Explorador de archivos.
+3. Abre **Descargas** y extrae el ZIP.
+4. Abre `agente-creador-de-agentes-main`.
+5. Entra en `instalador` y haz doble clic en `instalar.bat`.
+
+Esta opción no requiere escribir la ruta del instalador en PowerShell.
+
+Antes de ejecutar el instalador, PowerShell debe estar en la raíz del repositorio. Si descargaste el ZIP y lo descomprimiste en Descargas, usa:
+
+```powershell
+cd "$env:USERPROFILE\Downloads\agente-creador-de-agentes-main"
+Test-Path ".\instalador\instalar.ps1"
+```
+
+El resultado debe ser `True`. Si es `False`, sustituye la ruta por la carpeta donde descomprimiste el repositorio. La carpeta correcta contiene `AGENTS.md`, `README.md` e `instalador`.
+
 ## 2. Windows
 
 ### Abrir PowerShell con teclado
@@ -22,6 +41,8 @@ cd agente-creador-de-agentes
 Otra opción es presionar `Win`, escribir **PowerShell** y presionar `Enter`.
 
 En PowerShell, cambia a la carpeta donde descomprimiste el repositorio. Puedes escribir `cd `, arrastrar la carpeta a la ventana y presionar `Enter`.
+
+También puedes abrir PowerShell directamente en la carpeta correcta desde el Explorador: presiona `Alt + D`, escribe `powershell` y presiona `Enter`. La ventana debe abrirse en `agente-creador-de-agentes-main`.
 
 Ejecuta:
 
