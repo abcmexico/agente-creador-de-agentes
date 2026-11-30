@@ -4,23 +4,49 @@ El repositorio incluye instaladores explícitos para copiar el Agente creador de
 
 ## Windows
 
-Desde PowerShell, dentro de la carpeta del repositorio:
+El instalador busca automáticamente una carpeta llamada `ChatGPT` en las ubicaciones habituales de Documentos. Cuando la encuentra, crea y utiliza:
+
+```text
+ChatGPT\Creador de Agentes
+```
+
+### Abrir PowerShell con teclado
+
+1. Presiona `Win + R` para abrir **Ejecutar**.
+2. Escribe `powershell`.
+3. Presiona `Enter`.
+
+También puedes presionar la tecla `Win`, escribir **PowerShell** y presionar `Enter`.
+
+### Ejecutar la instalación
+
+En PowerShell, ve a la carpeta donde descomprimiste el repositorio. Una forma sencilla es escribir `cd `, arrastrar la carpeta del repositorio a la ventana de PowerShell y presionar `Enter`.
+
+Después ejecuta:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
 .\instalador\instalar.ps1
 ```
 
-Por defecto instala en:
+El destino predeterminado será:
 
 ```text
-%USERPROFILE%\AgenteCreadorDeAgentes
+%USERPROFILE%\OneDrive\Documentos\ChatGPT\Creador de Agentes
 ```
+
+Si tu carpeta `ChatGPT` está en otra ubicación, puedes comprobarla así:
+
+```powershell
+Test-Path "$env:USERPROFILE\OneDrive\Documentos\ChatGPT"
+```
+
+Si devuelve `False`, indica la ruta manualmente con `-Destino`.
 
 Para elegir otra carpeta:
 
 ```powershell
-.\instalador\instalar.ps1 -Destino 'C:\Trabajo\MiAgenteCreador'
+.\instalador\instalar.ps1 -Destino 'C:\Trabajo\Creador de Agentes'
 ```
 
 Para crear un entorno virtual aislado y ejecutar las pruebas:
@@ -32,7 +58,7 @@ Para crear un entorno virtual aislado y ejecutar las pruebas:
 Después ejecuta:
 
 ```powershell
-cd "$env:USERPROFILE\AgenteCreadorDeAgentes"
+cd "$env:USERPROFILE\OneDrive\Documentos\ChatGPT\Creador de Agentes"
 .\agente-creador.ps1
 ```
 
