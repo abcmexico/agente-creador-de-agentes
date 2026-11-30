@@ -73,10 +73,19 @@ if ($Repositorio -eq $Destino) {
 
 New-Item -ItemType Directory -Force -Path (Join-Path $Destino 'salidas') | Out-Null
 
+$Python = 'python'
+
 if ($CrearEntornoVirtual) {
     Escribir-Estado 'Creando entorno virtual...'
     & python -m venv (Join-Path $Destino '.venv')
-    if ($LASTEXITCODE -ne 0) { throw 'No fue posible crear el entorno virtual.' }
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning 'No fue posible crear el entorno virtual. Se continuará usando el Python del sistema.'
+    }
+}
+
+$PythonLocal = Join-Path $Destino '.venv\Scripts\python.exe'
+if (Test-Path -LiteralPath $PythonLocal) {
+    $Python = $PythonLocal
 }
 
 $Lanzador = @'
@@ -100,13 +109,18 @@ exit $LASTEXITCODE
 Set-Content -LiteralPath (Join-Path $Destino 'agente-creador.ps1') -Value $Lanzador -Encoding UTF8
 
 Escribir-Estado 'Comprobando la instalación...'
-& python -m py_compile (Join-Path $Destino 'src\creador_agentes.py')
+& $Python -m py_compile (Join-Path $Destino 'src\creador_agentes.py')
 if ($LASTEXITCODE -ne 0) { throw 'La comprobación de sintaxis de Python falló.' }
 
 if ($EjecutarPruebas) {
     Escribir-Estado 'Ejecutando pruebas...'
-    & python -m unittest discover -s (Join-Path $Destino 'tests') -v
-    if ($LASTEXITCODE -ne 0) { throw 'Las pruebas no pasaron.' }
+    Push-Location -LiteralPath $Destino
+    try {
+        & $Python -m unittest discover -s '.\tests' -v
+        if ($LASTEXITCODE -ne 0) { throw 'Las pruebas no pasaron.' }
+    } finally {
+        Pop-Location
+    }
 }
 
 Write-Host ''
