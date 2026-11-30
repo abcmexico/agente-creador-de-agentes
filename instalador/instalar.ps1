@@ -115,13 +115,47 @@ Escribir-Estado "Python $($PythonBase.Version) disponible."
 Escribir-Estado "Creando la carpeta de destino: $Destino"
 New-Item -ItemType Directory -Force -Path $Destino | Out-Null
 
+function Copiar-ElementoSeguro([string]$Elemento) {
+    $Origen = Join-Path $Repositorio $Elemento
+    $DestinoElemento = Join-Path $Destino $Elemento
+    if ((Test-Path -LiteralPath $Origen -PathType Leaf) -and (Test-Path -LiteralPath $DestinoElemento -PathType Leaf)) {
+        try {
+            $DestinoItem = Get-Item -LiteralPath $DestinoElemento
+            if (($DestinoItem.Attributes -band [IO.FileAttributes]::ReadOnly) -ne 0) {
+                $DestinoItem.IsReadOnly = $false
+            }
+            $HashOrigen = (Get-FileHash -LiteralPath $Origen -Algorithm SHA256).Hash
+            $HashDestino = (Get-FileHash -LiteralPath $DestinoElemento -Algorithm SHA256).Hash
+            if ($HashOrigen -eq $HashDestino) {
+                Escribir-Estado "$Elemento ya está actualizado."
+                return
+            }
+        } catch {
+            # Se intentará copiar; el manejo específico ocurre si Windows lo bloquea.
+        }
+    }
+
+    try {
+        if (Test-Path -LiteralPath $Origen -PathType Leaf) {
+            Copy-Item -LiteralPath $Origen -Destination $DestinoElemento -Force
+        } else {
+            Copy-Item -LiteralPath $Origen -Destination $Destino -Recurse -Force
+        }
+    } catch {
+        if ($Elemento -eq 'requirements.txt' -and (Test-Path -LiteralPath $DestinoElemento -PathType Leaf)) {
+            Write-Warning 'requirements.txt está bloqueado por Windows o OneDrive. Se conservará el archivo existente y continuará la instalación.'
+            return
+        }
+        throw
+    }
+}
+
 if ($Repositorio -eq $Destino) {
     Escribir-Estado 'El repositorio ya está dentro de la carpeta de destino; no se copiarán archivos sobre sí mismos.'
 } else {
     foreach ($Elemento in $ArchivosBase) {
-        $Origen = Join-Path $Repositorio $Elemento
         Escribir-Estado "Copiando $Elemento"
-        Copy-Item -LiteralPath $Origen -Destination $Destino -Recurse -Force
+        Copiar-ElementoSeguro $Elemento
     }
 
     foreach ($ArchivoOpcional in @('.gitignore', '.github')) {
