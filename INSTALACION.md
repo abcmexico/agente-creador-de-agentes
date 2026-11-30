@@ -51,6 +51,8 @@ En Windows, abre PowerShell y ejecuta:
 
 El creador hará la entrevista, presentará el diseño y solo generará el agente después de que escribas `APROBAR`.
 
+Después de este punto, no continúes con las instrucciones de macOS/Linux si estás usando Windows PowerShell.
+
 ## macOS y Linux — no ejecutar en Windows
 
 Las instrucciones siguientes son únicamente para macOS o Linux. No ejecutes `chmod`, `./agente-creador` ni rutas con `$HOME` en PowerShell de Windows.
@@ -63,7 +65,8 @@ chmod +x instalador/instalar.sh
 ## Requisitos y seguridad
 
 - Python 3.10 o posterior.
-- No hay dependencias externas en esta versión.
+- El instalador verifica Python e instala las dependencias declaradas en `requirements.txt`.
+- La versión actual no declara paquetes externos.
 - El instalador no configura cuentas ni solicita credenciales.
 - Los adaptadores de Google Drive, OneDrive y otras plataformas no contienen secretos.
 
