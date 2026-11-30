@@ -11,7 +11,20 @@ git clone https://github.com/abcmexico/agente-creador-de-agentes.git
 cd agente-creador-de-agentes
 ```
 
-### Recorrido recomendado para una persona que empieza
+### Método recomendado desde cualquier ubicación
+
+Si todavía no tienes el ZIP descargado, no ejecutes `cd` hacia `Downloads`. Abre PowerShell con `Win + R`, escribe `powershell`, presiona `Enter` y pega este bloque completo:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+$script = Join-Path $env:TEMP 'instalar-agente-creador.ps1'
+Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/abcmexico/agente-creador-de-agentes/main/instalador/instalar-desde-github.ps1' -OutFile $script
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -EjecutarPruebas
+```
+
+Este bloque funciona aunque PowerShell muestre `PS C:\Users\HP SPECTRE>`. Crea la carpeta `ChatGPT`, descarga el ZIP, lo descomprime temporalmente y ejecuta la instalación en `ChatGPT\Creador de Agentes`.
+
+### Recorrido alternativo para una persona que empieza
 
 1. En GitHub selecciona **Code → Download ZIP**.
 2. Presiona `Win + E` para abrir el Explorador de archivos.
@@ -19,7 +32,7 @@ cd agente-creador-de-agentes
 4. Abre `agente-creador-de-agentes-main`.
 5. Entra en `instalador` y haz doble clic en `instalar.bat`.
 
-Esta opción no requiere escribir la ruta del instalador en PowerShell.
+Esta opción no requiere escribir la ruta del instalador en PowerShell. Solo aplica si ya descargaste y descomprimiste el ZIP.
 
 ### Instalación completa desde PowerShell, sin descargar manualmente
 
