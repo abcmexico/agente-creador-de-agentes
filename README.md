@@ -38,7 +38,7 @@ python src/creador_agentes.py --demo --aprobar
 
 ## Instalador
 
-Para instalar el creador, consulta [`INSTALACION.md`](INSTALACION.md). En Windows puedes ejecutar `instalador\instalar.bat` o `instalador\instalar.ps1`; el instalador busca la carpeta `ChatGPT` y crea dentro `Creador de Agentes`. En macOS/Linux usa `instalador/instalar.sh`. El instalador crea un lanzador y puede preparar un entorno virtual y ejecutar las pruebas.
+Para instalar el creador, consulta [`INSTALACION.md`](INSTALACION.md). En Windows, la opción sencilla es descargar el ZIP, abrir `agente-creador-de-agentes-main\instalador` y hacer doble clic en `instalar.bat`; el instalador busca la carpeta `ChatGPT` y crea dentro `Creador de Agentes`. En macOS/Linux usa `instalador/instalar.sh`. El instalador crea un lanzador y puede preparar un entorno virtual y ejecutar las pruebas.
 
 ## Uso como instrucciones de IA
 
