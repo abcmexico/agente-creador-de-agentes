@@ -38,7 +38,17 @@ Solo usa esta opción si ya descargaste y descomprimiste el ZIP:
 
 No ejecutes rutas como `.\instalador` desde `C:\Users\<tu usuario>`; esa ruta solo existe dentro de la carpeta descargada.
 
-## macOS y Linux
+## Windows: ejecutar después de instalar
+
+Cuando termine la instalación, ejecuta en PowerShell:
+
+```powershell
+& "$env:USERPROFILE\OneDrive\Documentos\ChatGPT\Creador de Agentes\agente-creador.ps1"
+```
+
+## macOS y Linux — no ejecutar en Windows
+
+Las instrucciones siguientes son únicamente para macOS o Linux. No ejecutes `chmod`, `./agente-creador` ni rutas con `$HOME` en PowerShell de Windows.
 
 ```bash
 chmod +x instalador/instalar.sh
