@@ -51,7 +51,9 @@ En Windows, abre PowerShell y ejecuta:
 
 El creador hará la entrevista, presentará el diseño y solo generará el agente después de que escribas `APROBAR`.
 
-## macOS y Linux
+## macOS y Linux — no ejecutar en Windows
+
+Las instrucciones siguientes son únicamente para macOS o Linux. No ejecutes `chmod`, `./agente-creador` ni rutas con `$HOME` en PowerShell de Windows.
 
 ```bash
 chmod +x instalador/instalar.sh
