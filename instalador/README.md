@@ -10,6 +10,31 @@ El instalador busca automáticamente una carpeta llamada `ChatGPT` en las ubicac
 ChatGPT\Creador de Agentes
 ```
 
+### Instalación completa desde PowerShell
+
+Si todavía no tienes el repositorio descargado, puedes crear la carpeta, descargar el ZIP, descomprimirlo y ejecutar la instalación con este bloque. Pégalo completo en PowerShell:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$carpetaChatGPT = Join-Path $env:USERPROFILE 'OneDrive\Documentos\ChatGPT'
+New-Item -ItemType Directory -Force -Path $carpetaChatGPT | Out-Null
+$destino = Join-Path $carpetaChatGPT 'Creador de Agentes'
+$trabajo = Join-Path $env:TEMP ('agente-creador-' + [guid]::NewGuid().ToString('N'))
+$zip = Join-Path $trabajo 'agente-creador-de-agentes-main.zip'
+New-Item -ItemType Directory -Force -Path $trabajo | Out-Null
+Invoke-WebRequest -Uri 'https://github.com/abcmexico/agente-creador-de-agentes/archive/refs/heads/main.zip' -OutFile $zip
+Expand-Archive -LiteralPath $zip -DestinationPath $trabajo -Force
+$repo = Join-Path $trabajo 'agente-creador-de-agentes-main'
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo 'instalador\instalar.ps1') -Destino $destino -CrearEntornoVirtual -EjecutarPruebas
+Remove-Item -LiteralPath $trabajo -Recurse -Force
+```
+
+Si tu carpeta `ChatGPT` no está en OneDrive, cambia únicamente la primera línea por la ruta correcta. También puedes usar el script equivalente del repositorio:
+
+```powershell
+.\instalador\instalar-desde-github.ps1 -EjecutarPruebas
+```
+
 ### Opción sencilla: sin escribir comandos
 
 1. Descarga el ZIP desde GitHub con **Code → Download ZIP**.
