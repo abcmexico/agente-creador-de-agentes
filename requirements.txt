@@ -1,0 +1,3 @@
+# Esta versión utiliza únicamente la biblioteca estándar de Python.
+# Añade aquí dependencias futuras, una por línea; el instalador las instalará automáticamente.
+
