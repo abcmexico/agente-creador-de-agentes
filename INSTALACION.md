@@ -91,6 +91,8 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\instalador\instalar.ps1 -CrearEntornoVirtual -EjecutarPruebas
 ```
 
+Este comando solo se puede ejecutar dentro de la carpeta raíz descargada. Si PowerShell muestra únicamente `PS C:\Users\HP SPECTRE>`, utiliza el método recomendado de instalación desde cualquier ubicación que aparece al principio de esta guía.
+
 El instalador buscará la carpeta `ChatGPT` en Documentos y creará dentro de ella la carpeta:
 
 ```text
