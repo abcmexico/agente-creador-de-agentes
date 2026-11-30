@@ -12,7 +12,20 @@ ChatGPT\Creador de Agentes
 
 ### Instalación completa desde PowerShell
 
-Si todavía no tienes el repositorio descargado, puedes crear la carpeta, descargar el ZIP, descomprimirlo y ejecutar la instalación con este bloque. Pégalo completo en PowerShell:
+Este es el método recomendado si todavía no tienes el repositorio descargado. Funciona desde cualquier ubicación; no necesitas ejecutar `cd` ni conocer la carpeta de Descargas.
+
+Abre PowerShell con `Win + R`, escribe `powershell`, presiona `Enter` y pega este bloque completo:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+$script = Join-Path $env:TEMP 'instalar-agente-creador.ps1'
+Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/abcmexico/agente-creador-de-agentes/main/instalador/instalar-desde-github.ps1' -OutFile $script
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -EjecutarPruebas
+```
+
+Ese script crea la carpeta `ChatGPT`, descarga el ZIP, lo descomprime en una carpeta temporal y ejecuta la instalación en `ChatGPT\Creador de Agentes`.
+
+Si prefieres ver y pegar manualmente cada paso, usa este bloque más largo:
 
 ```powershell
 $ErrorActionPreference = 'Stop'
