@@ -50,6 +50,8 @@ cd "$HOME/AgenteCreadorDeAgentes"
 ## Requisitos
 
 - Python 3.10 o posterior.
-- No requiere paquetes externos.
+- El instalador verifica Python y trata de instalarlo con `winget` si no está disponible.
+- Si `requirements.txt` contiene dependencias, el instalador las instala automáticamente.
+- La versión actual solo declara la biblioteca estándar de Python.
 - El instalador no solicita ni guarda contraseñas, tokens o claves API.
 
