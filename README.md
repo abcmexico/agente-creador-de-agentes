@@ -78,3 +78,6 @@ La solución no publica ni configura cuentas externas automáticamente. Genera l
 
 Consulta [`docs/especificacion.md`](docs/especificacion.md) y [`docs/arquitectura.md`](docs/arquitectura.md) para conocer el alcance de esta primera versión.
 
+## Licencia y responsabilidad
+
+[CC BY-NC 4.0 y aviso sin garantías](LICENSE.md). El material se entrega tal cual, sujeto a los límites previstos por la ley.
